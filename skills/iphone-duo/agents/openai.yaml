@@ -1,0 +1,4 @@
+interface:
+  display_name: "iPhone Duo"
+  short_description: "Design and test adaptive iPhone Duo layouts"
+  default_prompt: "Use $iphone-duo to improve this screen across the cover, open display, partial fold and keyboard states."

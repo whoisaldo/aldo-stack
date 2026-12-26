@@ -113,7 +113,9 @@ class DocsTests(unittest.TestCase):
         import json
         marketplace = json.loads((ROOT / '.claude-plugin/marketplace.json').read_text())
         plugin = json.loads((ROOT / '.claude-plugin/plugin.json').read_text())
-        self.assertEqual(marketplace['name'], 'aldos-agentic-workflow')
+        self.assertEqual(marketplace['name'], 'aldo-stack')
+        self.assertEqual(plugin['repository'], 'https://github.com/whoisaldo/aldo-stack')
+        self.assertEqual(plugin['homepage'], plugin['repository'])
         self.assertEqual(len(marketplace['plugins']), 1)
         entry = marketplace['plugins'][0]
         self.assertEqual(entry['name'], plugin['name'])

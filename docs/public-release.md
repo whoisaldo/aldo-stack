@@ -63,3 +63,19 @@ The only Gitleaks exception is a SHA256 value in `bank/files.json` under the gen
 Annotated tags are checked as objects. A tag a range names, and with `--history` each tag under `refs/tags` that leads into `HEAD`'s history, has its tagger email held to the commit email rule, its name and tagger name to the deny-list, and its message and signature block to the deny-list and the content rules; Gitleaks scans its text. A tag of a tree or blob has that object checked too. Lightweight tags name commits that are already checked. Each unique file version is read and scanned once, however many revisions contain it. Removing a file in a new commit does not remove its old contents. History cleanup requires coordinated replacement of affected refs and fresh clones for collaborators. Copies, forks and hosting caches can outlive that replacement. If an actual credential was exposed, revoke or rotate it with its owner; rewriting Git is insufficient.
 
 Automated checks do not prove that every document or media file is appropriate to publish. Review screenshots, metadata and third-party licensing manually. Keep upstream credits and license notices. Private repository provenance and deployment records are omitted; hashes in the historical source manifest describe imports before public adaptation.
+
+## Build the three offline packs
+
+Use an empty output directory outside the checkout. Run this from a clean revision after the checks above.
+
+```sh
+set -e
+out=$(mktemp -d)
+for pack in core duo web
+do
+  ./aldo pack "$pack" --output "$out/aldo-$pack.zip" >> "$out/SHA256SUMS"
+done
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+```
+
+Inspect the archives before publication. Each contains the selected folders, the license and a short README. Publish the three ZIPs and `SHA256SUMS` together on the same tag. The download links in the main README depend on those exact names.

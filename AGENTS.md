@@ -1,4 +1,8 @@
-# Shared fleet
+# aldo-stack
+
+For a skill install, read `README.md` and `docs/install-skills.md`. Use `./aldo list` in the full checkout. Match the requested skill or pack, project and agent. Preview the install, preserve local changes and check the result with `./aldo doctor`. Skip Fleet setup for standalone skills. In a downloaded kit, follow its README.
+
+## Optional Fleet setup
 
 This is a selectable recipe and skill bank. Read `bank/catalog.json` and `README.md` before setup. Identify the user's OS, goal, selected personal/work identity, existing tools and whether they use either Canvas feature. Reuse known preferences; ask only for missing choices that affect setup. Suggest a small selection and explain why unrelated modules can be skipped. Use `scripts/bank.py plan` and export the selection with `pull` to a new folder. Selection/export is preparation, not authority to sign in, install services, expose endpoints, enable schedules or replace an existing setup. When the user requests setup of a chosen module, carry the authorized steps through its documented checks. Do not make them approve routine preparation twice.
 

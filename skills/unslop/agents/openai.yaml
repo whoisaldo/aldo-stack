@@ -1,0 +1,6 @@
+interface:
+  display_name: "Unslop"
+  short_description: "Edit a draft while preserving the writer's voice"
+  default_prompt: "Use $unslop to tighten this draft and preserve my meaning."
+policy:
+  allow_implicit_invocation: false

@@ -1,24 +1,22 @@
 {
   "name": "aldo-workflow",
-  "displayName": "Aldo's Agentic Workflow",
-  "version": "1.0.0",
-  "description": "Multi-account, multi-machine agentic coding stack: /aldo-mode front door, orchestrate-trifecta with usage failover and 70/30 GPT/Claude reviews, Codex bridges, vault, paging, and anti-slop UI and writing skills.",
+  "displayName": "aldo-stack",
+  "version": "2.0.0",
+  "description": "Resume a branch, reproduce a bug, review a patch or build for iPhone Duo. Includes optional T3 Code and Fleet workflows.",
   "author": {
     "name": "Ali",
     "url": "https://github.com/whoisaldo"
   },
-  "homepage": "https://github.com/whoisaldo/aldos-agentic-workflow",
-  "repository": "https://github.com/whoisaldo/aldos-agentic-workflow",
+  "homepage": "https://github.com/whoisaldo/aldo-stack",
+  "repository": "https://github.com/whoisaldo/aldo-stack",
   "license": "MIT",
   "keywords": [
-    "agentic-workflow",
-    "aldo-mode",
-    "orchestrate-trifecta",
+    "aldo-stack",
     "claude-code",
     "codex",
+    "iphone-duo",
     "t3-code",
-    "multi-agent",
-    "skills",
-    "unslop"
+    "code-review",
+    "skills"
   ]
 }

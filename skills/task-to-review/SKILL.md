@@ -1,14 +1,18 @@
 ---
 name: task-to-review
-description: Carry an authorized code task through an isolated worktree, relevant checks, preview, and reviewable change. Use when the user asks to take a task to completion or prepare it for review.
+description: Implement a scoped change and leave a tested diff ready for a human to review. Use for a feature, bug fix, refactor or PR preparation with a clear stopping point.
 ---
 
-Identify the repository, machine, selected account, and the observable result the user wants. Preserve project-specific model choices and instructions. For a new task, use a separate branch and worktree without changing the original checkout. When fleet is configured, `fleet task /path/to/repo task-slug --profile NAME --done 'completion condition'` creates and records it. Otherwise use the repository's ordinary Git worktree workflow.
+# Take a change to review
 
-Work until the requested result is reviewable. Run the checks that can catch failures introduced by the change. For UI work, inspect the rendered result and provide a screenshot and reachable preview when useful. For remote review, bind to `0.0.0.0` on the configured trusted network and return the actual reachable preview URL.
+**Define the test before editing.** Convert the request to an observable outcome. For a bug, reproduce it and keep the failure signal. For a feature, pick a representative input and one case that must stay unchanged. Use the project's existing test harness.
 
-When fleet is configured, use `fleet lease heavy-build -- COMMAND ...` for a heavy local build so fleet-launched builds do not overlap. This only coordinates commands using the lease; inspect existing workload before assuming a machine is idle.
+**Isolate the work.** Check the base and current diff. Use the task's branch and worktree or create a separate one for new work. Preserve existing edits. If Fleet is configured, `fleet task` and `fleet lease` can coordinate shared workspaces and heavy builds. Ordinary Git and the project's build commands are sufficient otherwise.
 
-When a PR is authorized, write it for a reviewer who has not seen the chat. Resolve applicable CI and review findings within scope. Do not infer permission to publish, merge, or contact someone. Report a real blocker with the evidence needed to decide the next step.
+**Make the smallest complete change.** Trace the behavior to the code that owns it. Update related callers, tests and documentation together. Avoid incidental rewrites. Run the decisive check first, then the broader checks the project requires.
 
-Finish with the result, artifact or PR link, checks, and any unresolved limitation. Release only processes or previews this task owns when they are no longer needed. Keep an ownership record if a preview should remain available.
+**Read the result as a reviewer.** Compare the full patch with the base, including new files and generated output. Check for unintended changes, stale assumptions, missing error paths and local data. For UI, exercise the affected interaction, including a canceled or interrupted attempt. Keep screenshots and preview links private unless sharing them is authorized.
+
+**Stop at the requested boundary.** Hand back a reviewable patch by default. Open or update a PR only when requested and resolve applicable findings. Preserve the user's control over merging and deployment.
+
+Report the behavior change, a way to verify it, the checks and any remaining risk. Name the first blocked check and what you could still verify if the environment was incomplete.

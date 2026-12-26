@@ -50,7 +50,7 @@ def choose(catalog, preset=None, modules=(), skills=(), without=(), skip_skills=
 
 def selection_files(catalog, selection, root=ROOT):
     inventory = json.loads((root / 'bank/files.json').read_text())
-    prefixes = ['LICENSE', 'AGENTS.md', 'CLAUDE.md', 'docs/skills.md', 'docs/install-skills.md', 'docs/provenance.md', 'docs/public-release.md', 'bank/licenses']
+    prefixes = ['LICENSE', 'AGENTS.md', '.claude/CLAUDE.md', 'docs/skills.md', 'docs/install-skills.md', 'docs/provenance.md', 'docs/public-release.md', 'bank/licenses']
     for name in selection['modules']:
         prefixes.extend(catalog['modules'][name]['files'])
     for name in selection['skills']:
@@ -101,7 +101,7 @@ def export(catalog, selection, destination, root=ROOT):
         lines.extend(f'- [{name}]({catalog["skills"][name]["path"]}/SKILL.md)' for name in selection['skills'])
         lines.extend(['', 'Follow [skill installation](docs/install-skills.md) for the selected skill folders.', '',
                       'Read the selected recipes before setup. Set your own paths and identities. Keep credentials and generated state outside this bundle.', '',
-                      'For the complete catalog or a different selection, return to the original shared-fleet checkout.', '', '## External setup', ''])
+                      'For the complete catalog or a different selection, return to the full aldo-stack checkout.', '', '## External setup', ''])
         lines.extend(f'- {step}' for step in selection['external_setup'])
         (staging / 'README.md').write_text('\n'.join(lines) + '\n')
         hashes = {p.relative_to(staging).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()

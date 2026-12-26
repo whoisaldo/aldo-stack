@@ -326,63 +326,105 @@
   "skills": {
     "aldo-mode": {
       "path": "skills/aldo-mode",
-      "description": "Single front door for the stack: inspects the request and routes it to orchestrate-trifecta, task-to-review, remote-handoff, UI/design skills, Codex bridges, vault, or unslop.",
+      "description": "Choose a workflow from the skills already installed.",
+      "runtime": "portable",
+      "requires": []
+    },
+    "pick-up": {
+      "path": "skills/pick-up",
+      "runtime": "portable",
+      "requires": [],
+      "description": "Check a handoff against the actual branch, edits and conflicts."
+    },
+    "repro-first": {
+      "path": "skills/repro-first",
+      "runtime": "portable",
+      "requires": [],
+      "description": "Turn a bug report into a repeatable failing case and retest the fix."
+    },
+    "task-to-review": {
+      "path": "skills/task-to-review",
+      "description": "Implement a scoped change and leave a tested patch for review.",
+      "runtime": "portable",
+      "requires": []
+    },
+    "review-diff": {
+      "path": "skills/review-diff",
+      "runtime": "portable",
+      "requires": [],
+      "description": "Trace a regression to a changed line and give a way to reproduce it."
+    },
+    "iphone-duo": {
+      "path": "skills/iphone-duo",
+      "runtime": "portable",
+      "requires": [],
+      "description": "Adapt one task to the cover, inner display, fold and keyboard."
+    },
+    "ui-references": {
+      "path": "skills/ui-references",
+      "runtime": "portable",
+      "requires": [],
+      "description": "Compare an interaction with current evidence and test interruptions."
+    },
+    "frontend-design": {
+      "path": "skills/frontend-design",
+      "description": "Build a web interface around a specific task and visual direction.",
       "runtime": "portable",
       "requires": []
     },
     "baseline-ui": {
       "path": "skills/baseline-ui",
-      "description": "Enforces an opinionated UI baseline to prevent AI-generated interface slop.",
+      "description": "Check the running screen for hierarchy, spacing and interaction issues.",
       "runtime": "portable",
       "requires": []
     },
-    "codex-3d": {
-      "path": "skills/codex-3d",
-      "description": "Collaboratively build and refine 3D geometry and animatable vector objects with Claude and GPT-6.2 Sol through Codex, exclusively at max reasoning. Use for three.js/WebGL objects, GLB/glTF or Blender models, procedural assets, or SVG objects with independently animated parts. Claude develops the brief, reviews the geometry and renders, and integrates the result; Sol reasons through modeling choices and implements or revises the asset. Static pictures belong to codex-image. Excludes UI layout, charts, icon sets, and app screenshots.",
-      "runtime": "claude-personal",
-      "requires": [
-        "personal-bridges"
-      ]
-    },
-    "codex-computer-use": {
-      "path": "skills/codex-computer-use",
-      "description": "Hand a running web UI to GPT-6-Astra at max reasoning, through the Codex CLI, so it drives the page in a real headless Chrome, screenshots it, looks at every screenshot, and reports check results and defects with evidence. Use after building or changing UI, when asked to verify, QA, test, \"check that it works\", \"does it look right\", compare a page against a design, or get visual feedback on a page, form, flow or dashboard that is running at a URL. Use it as the verifier in a build-verify-fix loop - Claude writes the code, Astra checks it. Do NOT use to generate images (codex-image), build 3D or vector objects, write unit or e2e test files, review source without running it, or drive native macOS apps (Codex's native Computer Use exists only in the desktop app).",
-      "runtime": "claude-personal",
-      "requires": [
-        "personal-bridges"
-      ]
-    },
-    "codex-image": {
-      "path": "skills/codex-image",
-      "description": "Generate real raster images (PNG) via the Codex CLI's built-in image_gen tool \u2014 hero images, marketing visuals, illustrations, mascots, textures, backgrounds, product/device mockups, concept art, og:image cards, empty-state art, transparent cutouts. Use when a task needs an actual picture that would otherwise be faked with hand-written SVG, CSS gradients, emoji, or a placeholder box. Do NOT use for building or changing UI code, layout, CSS, components, data charts, existing SVG icon systems, or screenshots of a real running app. Do NOT use when the deliverable is a 3D object or scene, or a vector object, that must be rotated, animated part by part, or embedded as geometry (three.js/WebGL, animatable SVG): use codex-3d for collaborative modeling with GPT-6.2 Sol at max reasoning.",
-      "runtime": "claude-personal",
-      "requires": [
-        "personal-bridges"
-      ]
-    },
     "fixing-accessibility": {
       "path": "skills/fixing-accessibility",
-      "description": "Fix accessibility issues.",
+      "description": "Repair keyboard, focus, labeling and contrast issues.",
       "runtime": "portable",
       "requires": []
     },
     "fixing-motion-performance": {
       "path": "skills/fixing-motion-performance",
-      "description": "Fix animation performance issues.",
+      "description": "Track down layout work and stutter during an animation.",
       "runtime": "portable",
       "requires": []
     },
-    "fleet-debug": {
-      "path": "skills/fleet-debug",
-      "description": "Send one tiny direct request to a configured Claude login without the gateway, only when the owner asks, to check accounts, models or fast mode.",
-      "runtime": "claude-personal",
+    "design-taste-frontend": {
+      "path": "vendor/skills/design-taste-frontend",
+      "description": "Art-direct a site and inspect rendered pages in Chrome.",
+      "runtime": "portable",
+      "requires": []
+    },
+    "unslop": {
+      "path": "skills/unslop",
+      "description": "Edit a selected draft in the author’s voice when explicitly invoked.",
+      "runtime": "portable",
+      "requires": []
+    },
+    "resume-craft": {
+      "path": "skills/resume-craft",
+      "description": "Tailor a résumé to a role using evidence from the applicant.",
+      "runtime": "portable",
+      "requires": []
+    },
+    "job-apply": {
+      "path": "skills/job-apply",
+      "description": "Prepare an application draft and screenshots for approval.",
+      "runtime": "portable",
+      "requires": []
+    },
+    "remote-handoff": {
+      "path": "skills/remote-handoff",
+      "description": "Run a task on a configured machine and verify its output.",
+      "runtime": "portable",
       "requires": [
         "fleet-tools"
       ]
     },
     "fleet-operate": {
       "path": "skills/fleet-operate",
-      "description": "Inspect or configure the user's fleet machines, profiles, shared skills or gateway. Use for fleet maintenance and machine routing, not ordinary application edits.",
+      "description": "Inspect machines, profiles, skill releases and deployment plans.",
       "runtime": "portable",
       "requires": [
         "fleet-tools"
@@ -390,77 +432,55 @@
     },
     "fleet-secrets": {
       "path": "skills/fleet-secrets",
-      "description": "Store and fetch the owner's API keys, tokens and webhook URLs in the fleet vault. Use when a task creates a key, and before creating or asking for one.",
+      "description": "Use the configured vault for project credentials.",
       "runtime": "portable",
       "requires": [
         "vault"
       ]
     },
-    "frontend-design": {
-      "path": "skills/frontend-design",
-      "description": "Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, artifacts, posters, or applications (examples include dashboards, React components, HTML/CSS layouts, or when styling/beautifying a component or app UI). For a landing page, marketing site, portfolio, product page, one-pager, or the redesign of one, use design-taste-frontend instead. Generates creative, polished code and UI design that avoids generic AI aesthetics.",
-      "runtime": "portable",
-      "requires": []
-    },
-    "job-apply": {
-      "path": "skills/job-apply",
-      "description": "Tailor the user's resume to one posting, fill the application as a saved draft, and build an HTML screenshot review before any approved submission.",
-      "runtime": "portable",
-      "requires": []
+    "fleet-debug": {
+      "path": "skills/fleet-debug",
+      "description": "Check a specific Claude login directly when explicitly requested.",
+      "runtime": "claude-personal",
+      "requires": [
+        "fleet-tools"
+      ]
     },
     "orchestrate-trifecta": {
       "path": "skills/orchestrate-trifecta",
-      "description": "Coordinate a T3 build across configurable coordinator, builder and reviewer accounts, with usage-window failover, weighted reviews and a usage helper.",
+      "description": "Coordinate authorized builds and independent reviews across T3 accounts.",
       "runtime": "claude-personal",
       "requires": [
         "trifecta"
       ]
     },
-    "remote-handoff": {
-      "path": "skills/remote-handoff",
-      "description": "Prepare and verify a development task on a configured remote Mac or Windows worker. Use when work needs another machine or native Windows display testing.",
-      "runtime": "portable",
+    "codex-image": {
+      "path": "skills/codex-image",
+      "description": "Generate or edit a raster image with the native Codex CLI.",
+      "runtime": "claude-personal",
       "requires": [
-        "fleet-tools"
+        "personal-bridges"
       ]
     },
-    "resume-craft": {
-      "path": "skills/resume-craft",
-      "description": "Research-backed resume writing, rewriting, tailoring, and review. Use this skill whenever the user mentions a resume or CV in any form \u2014 writing one from scratch, updating an old one, tailoring to a job description, reviewing/critiquing, rewriting bullet points, \"making it ATS-friendly\", checking length, or asking what recruiters look for. Also trigger for LinkedIn experience sections, job-application materials, or when a user pastes a job posting and their background together, even if they don't say the word \"resume\". Built on the Cultivated Culture 125k-resume dataset, Gergely Orosz's The Tech Resume Inside Out, Ladders eye-tracking, ResumeGo callback studies, and 2025\u20132026 recruiter surveys on AI-written applications.",
-      "runtime": "portable",
-      "requires": []
+    "codex-3d": {
+      "path": "skills/codex-3d",
+      "description": "Build and inspect 3D assets or animatable geometry with Codex.",
+      "runtime": "claude-personal",
+      "requires": [
+        "personal-bridges"
+      ]
     },
-    "task-to-review": {
-      "path": "skills/task-to-review",
-      "description": "Carry an authorized code task through an isolated worktree, relevant checks, preview, and reviewable change. Use when the user asks to take a task to completion or prepare it for review.",
-      "runtime": "portable",
-      "requires": []
-    },
-    "unslop": {
-      "path": "skills/unslop",
-      "description": "Cut AI tells from any writing. Must always apply.",
-      "runtime": "portable",
-      "requires": []
+    "codex-computer-use": {
+      "path": "skills/codex-computer-use",
+      "description": "Exercise a running interface and collect visual evidence with Codex.",
+      "runtime": "claude-personal",
+      "requires": [
+        "personal-bridges"
+      ]
     },
     "brag": {
       "path": "vendor/skills/brag",
-      "description": "Turn the current project website into a short, polished, shareable launch video using Hyperframes. Use when someone says \"/brag\", \"let's brag about this\", \"make a launch video\", \"turn this into a video\", or wants to share what they built. Reads the project code directly \u2014 no live URL or screenshots needed.",
-      "runtime": "portable",
-      "requires": [
-        "video"
-      ]
-    },
-    "hyperframes-animation": {
-      "path": "vendor/skills/hyperframes-animation",
-      "description": "All animation knowledge for HyperFrames \u2014 atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime adapters (GSAP default, plus Lottie, Three.js, Anime.js, CSS keyframes, Web Animations API, TypeGPU). Use for any motion or animation task: pick 2-4 rules and compose, or load a blueprint, or look up runtime-specific API (e.g. GSAP eases / Lottie player / Three.js mixer). Also covers auditing an existing composition's choreography (animation map) and 24 named text-animation effects. HyperFrames-native: single paused timeline, seek-safe, deterministic.",
-      "runtime": "portable",
-      "requires": [
-        "video"
-      ]
-    },
-    "hyperframes-cli": {
-      "path": "vendor/skills/hyperframes-cli",
-      "description": ">",
+      "description": "Make a short launch video from a working website.",
       "runtime": "portable",
       "requires": [
         "video"
@@ -468,7 +488,7 @@
     },
     "hyperframes-core": {
       "path": "vendor/skills/hyperframes-core",
-      "description": "The HyperFrames composition contract \u2014 build one renderable project. Use for composition structure, the `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, framework-owned media playback, deterministic-render rules, and validation. Read before writing composition HTML.",
+      "description": "Set up one renderable HyperFrames composition.",
       "runtime": "portable",
       "requires": [
         "video"
@@ -476,7 +496,15 @@
     },
     "hyperframes-creative": {
       "path": "vendor/skills/hyperframes-creative",
-      "description": "Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns and scene blueprints, use `hyperframes-animation`.",
+      "description": "Plan the visual direction, audio and sequence of a video.",
+      "runtime": "portable",
+      "requires": [
+        "video"
+      ]
+    },
+    "hyperframes-animation": {
+      "path": "vendor/skills/hyperframes-animation",
+      "description": "Animate a scene so it still works after a seek.",
       "runtime": "portable",
       "requires": [
         "video"
@@ -484,42 +512,78 @@
     },
     "hyperframes-keyframes": {
       "path": "vendor/skills/hyperframes-keyframes",
-      "description": ">",
+      "description": "Define camera moves and keyframe transitions.",
       "runtime": "portable",
       "requires": [
         "video"
       ]
     },
-    "design-taste-frontend": {
-      "path": "vendor/skills/design-taste-frontend",
-      "description": "tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of 247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions (idea, composition, type, palette, photographs, section blueprints) from a library, enforces a strict no-slop house style with a real-browser inspector, and runs a look-and-fix loop on screenshots. Use this whenever you build, design, redesign, restyle, polish or review a landing page, marketing site, portfolio, product page, one-pager, hero or any public-facing web page, in any stack (HTML/CSS, React, Next.js, Vue, Svelte, Astro, Tailwind) \u2014 also when the user says a page looks generic, templated, \"AI-made\", sloppy, or asks to make it look designed, premium, award-level or less like every other site. Also for app screens: dashboards, admin and analytics views, settings, inboxes and other screens people work in, with their own run and rules.",
+    "hyperframes-cli": {
+      "path": "vendor/skills/hyperframes-cli",
+      "description": "Validate, preview and render a composition.",
       "runtime": "portable",
-      "requires": []
+      "requires": [
+        "video"
+      ]
+    },
+    "canvas-planning": {
+      "path": "bank/skills/canvas-planning",
+      "description": "Plan coursework with an authorized Canvas LMS integration.",
+      "status": "optional",
+      "requires": [
+        "canvas-lms"
+      ],
+      "runtime": "openclaw"
     },
     "shared-resource-review": {
       "path": "bank/skills/shared-resource-review",
-      "description": "Review shared documents and embedded guides; identify requirements and unread scope.",
+      "description": "Read a shared document and identify its deliverables.",
       "runtime": "openclaw",
       "requires": []
     },
     "survey-requirements-review": {
       "path": "bank/skills/survey-requirements-review",
-      "description": "Review forms and survey requirements; prepare an offline checklist without changing answers.",
+      "description": "Prepare an offline checklist of form requirements.",
       "runtime": "openclaw",
       "requires": []
-    },
-    "canvas-planning": {
-      "path": "bank/skills/canvas-planning",
-      "description": "Explore optional Canvas LMS planning capabilities, using the user's own supported integrations.",
-      "status": "optional",
-      "requires": [
-        "canvas-lms"
-      ]
     }
   },
   "presets": {
+    "core": {
+      "description": "Resume, reproduce, implement and review a change.",
+      "modules": [],
+      "skills": [
+        "aldo-mode",
+        "pick-up",
+        "repro-first",
+        "task-to-review",
+        "review-diff"
+      ],
+      "pack": true
+    },
+    "duo": {
+      "description": "Build and verify an iPhone Duo interaction.",
+      "modules": [],
+      "skills": [
+        "iphone-duo",
+        "ui-references"
+      ],
+      "pack": true
+    },
+    "web": {
+      "description": "Build a web screen and test how it behaves.",
+      "modules": [],
+      "skills": [
+        "ui-references",
+        "frontend-design",
+        "baseline-ui",
+        "fixing-accessibility",
+        "fixing-motion-performance"
+      ],
+      "pack": true
+    },
     "minimal": {
-      "description": "A few portable UI/writing skills plus the /aldo-mode front door. No accounts or services selected.",
+      "description": "Original UI and writing selection with aldo-mode.",
       "modules": [],
       "skills": [
         "aldo-mode",
@@ -544,7 +608,11 @@
         "fixing-accessibility",
         "fixing-motion-performance",
         "task-to-review",
-        "orchestrate-trifecta"
+        "orchestrate-trifecta",
+        "pick-up",
+        "repro-first",
+        "review-diff",
+        "ui-references"
       ]
     },
     "work-code": {
@@ -560,7 +628,11 @@
         "design-taste-frontend",
         "fixing-accessibility",
         "fixing-motion-performance",
-        "task-to-review"
+        "task-to-review",
+        "pick-up",
+        "repro-first",
+        "review-diff",
+        "ui-references"
       ]
     },
     "student": {
@@ -593,7 +665,11 @@
         "fixing-motion-performance",
         "task-to-review",
         "remote-handoff",
-        "orchestrate-trifecta"
+        "orchestrate-trifecta",
+        "pick-up",
+        "repro-first",
+        "review-diff",
+        "ui-references"
       ]
     },
     "creative": {
@@ -634,31 +710,36 @@
       ],
       "skills": [
         "aldo-mode",
+        "pick-up",
+        "repro-first",
+        "task-to-review",
+        "review-diff",
+        "iphone-duo",
+        "ui-references",
+        "frontend-design",
         "baseline-ui",
-        "codex-3d",
-        "codex-computer-use",
-        "codex-image",
         "fixing-accessibility",
         "fixing-motion-performance",
-        "fleet-debug",
+        "design-taste-frontend",
+        "unslop",
+        "resume-craft",
+        "job-apply",
+        "remote-handoff",
         "fleet-operate",
         "fleet-secrets",
-        "frontend-design",
-        "job-apply",
+        "fleet-debug",
         "orchestrate-trifecta",
-        "remote-handoff",
-        "resume-craft",
-        "task-to-review",
-        "unslop",
+        "codex-image",
+        "codex-3d",
+        "codex-computer-use",
         "brag",
-        "hyperframes-animation",
-        "hyperframes-cli",
         "hyperframes-core",
         "hyperframes-creative",
+        "hyperframes-animation",
         "hyperframes-keyframes",
-        "design-taste-frontend",
-        "shared-resource-review",
+        "hyperframes-cli",
         "canvas-planning",
+        "shared-resource-review",
         "survey-requirements-review"
       ]
     }

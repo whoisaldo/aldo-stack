@@ -7,8 +7,8 @@ Everything below is real command output captured in an empty home directory agai
 You need Python 3.11 or newer. Nothing below signs in, installs a service, or opens a port.
 
 ```sh
-git clone https://github.com/whoisaldo/aldos-agentic-workflow.git
-cd aldos-agentic-workflow
+git clone https://github.com/whoisaldo/aldo-stack.git
+cd aldo-stack
 
 # 1. Write fleet.json for your own machines, identities and paging channel. It goes outside
 #    the checkout, so the tracked starter file stays as shipped and the export in step 3 works.
@@ -220,7 +220,10 @@ python3 scripts/bank.py plan --preset personal-code --skip-skill baseline-ui
 
 | Preset | A useful start for | Leaves out |
 | --- | --- | --- |
-| `minimal` | Portable UI, writing, and `/aldo-mode` front door | All services and account setup |
+| `core` | Resume, reproduce, implement and review a patch | Services and accounts |
+| `duo` | Design and verify a foldable interface | Services and accounts |
+| `web` | Implement and audit a web interaction | Services and accounts |
+| `minimal` | Original UI and writing selection with `aldo-mode` | All services and account setup |
 | `personal-code` | Local coding with T3 and the trifecta build/review workflow | School, OpenClaw, proxy, and tunnels |
 | `work-code` | Coding in your employer-approved environment | Personal bridges, proxy, and school workflows |
 | `student` | OpenClaw, general Canvas planning, and document review | Coding proxy, video, and tunnels |

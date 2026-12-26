@@ -1,6 +1,6 @@
 ---
 name: orchestrate-trifecta
-description: Run a build as a multi-account workflow on T3 Code's orchestrator. This thread coordinates, builder accounts build, and reviewer accounts review (by default 70% GPT, 30% Claude), all through delegate_task, with builders moving to a fallback account while a usage window is closed and back when it reopens. Roles come from trifecta.json. Use when the user says "/orchestrate-trifecta", "trifecta", "use my workflow", "orchestrate this", gives a long or multi-part build goal, or asks for builders and reviewers. This is the default for any work big enough to delegate. Do NOT use for a quick edit or a question you can answer yourself, for work that belongs to an account the config does not name, or from inside a delegated child task.
+description: Coordinate an authorized multi-account build in T3 Code with distinct builders and reviewers and configured quota fallback. Use when the user requests trifecta or has enabled this workflow for the project. Requires a configured coordinator and trifecta.json.
 ---
 
 # Orchestrate trifecta
